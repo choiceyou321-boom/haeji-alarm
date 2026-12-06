@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해지알림 — 자동갱신 해지기한 알림</title>
+<meta name="description" content="계약·구독을 등록하면 해지 통보 마감 D-30, D-7, D-1에 메일과 카카오톡으로 알려드립니다. 출시 대기자 모집 중.">
+<style>
+  :root {
+    --bg: #f7f7f5; --surface: #fff; --text: #1d1d1f; --muted: #5f6368;
+    --line: #e3e3df; --accent: #1f5eff; --accent-ink: #fff; --warn: #c2410c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141416; --surface: #1d1d20; --text: #ededed; --muted: #a1a1aa;
+      --line: #2e2e33; --accent: #6b93ff; --accent-ink: #0b0b0c; --warn: #fb923c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 20px 0; font-weight: 700; }
+  header small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.25; margin: 24px 0 16px; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(22px, 4.5vw, 30px); line-height: 1.3; margin: 0 0 20px; letter-spacing: -0.01em; }
+  p.lead { font-size: 18px; color: var(--muted); max-width: 640px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-ink); border: 0;
+    padding: 14px 22px; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+  }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 44px; margin-bottom: 18px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-ink); font-weight: 700; display: grid; place-items: center;
+  }
+  .timeline { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .d { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; flex: 1 1 140px; }
+  .d b { display: block; font-size: 22px; color: var(--accent); }
+  .d.last b { color: var(--warn); }
+  .d span { color: var(--muted); font-size: 14px; }
+  .price { font-size: clamp(26px, 5vw, 36px); font-weight: 800; }
+  .price small { font-size: 15px; font-weight: 400; color: var(--muted); }
+  .note { font-size: 14px; color: var(--muted); }
+  .cta { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; max-width: 640px; }
+  .cta ul { margin: 0 0 20px; padding-left: 20px; }
+  .privacy dl { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; max-width: 760px; }
+  .privacy dt { font-weight: 600; }
+  .privacy dd { margin: 0; color: var(--muted); }
+  @media (max-width: 600px) {
+    h1 br { display: none; }
+    .privacy dl { grid-template-columns: 1fr; gap: 2px; }
+    .privacy dd { margin-bottom: 12px; }
+  }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>해지알림<small>출시 준비 중</small></header>
+
+  <main>
+    <div>
+      <h1>자동갱신, 해지할 수 있는 날을 <br>놓치지 않게 알려드립니다</h1>
+      <p class="lead">계약과 구독을 한 번 등록해 두면 해지 통보 마감 30일 전, 7일 전, 하루 전에 메일과 카카오톡으로 알려드립니다. 원치 않는 1년치 갱신 청구를 미리 막으세요.</p>
+      <p><a class="btn" href="https://forms.gle/8H6VaE1JAxkw22K5A" target="_blank" rel="noopener">대기자 등록하기</a></p>
+    </div>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">이런 일, 한 번쯤 겪으셨죠</h2>
+      <div class="grid">
+        <div class="card"><h3>통지기간이 지나 버렸다</h3><p>"만료 30일 전까지 해지 의사를 서면 통보" 조항을 계약할 때만 읽고 잊었습니다. 알았을 땐 이미 자동 연장.</p></div>
+        <div class="card"><h3>쓰지도 않는 구독이 계속 결제된다</h3><p>담당자가 바뀌거나 무료체험이 끝난 뒤, 아무도 모르는 사이 연간 요금이 빠져나갑니다.</p></div>
+        <div class="card"><h3>계약이 여기저기 흩어져 있다</h3><p>렌탈, 소프트웨어, 보안, 호스팅, 각종 유지보수 계약. 마감일이 메일함과 서랍 속에 따로 있습니다.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="solution">
+      <h2 id="solution">등록만 하면, 마감 전에 세 번 알려드립니다</h2>
+      <ol class="steps">
+        <li><b>계약·구독 등록</b><br><span class="note">상대방, 만료일, 해지 통보기간(예: 만료 30일 전)을 입력합니다.</span></li>
+        <li><b>해지 통보 마감일 자동 계산</b><br><span class="note">만료일이 아니라 "해지 의사를 알려야 하는 마지막 날"을 기준으로 잡습니다.</span></li>
+        <li><b>메일·카카오톡 알림</b><br><span class="note">유지할지 해지할지 결정할 시간을 남겨 두고 알려드립니다.</span></li>
+      </ol>
+      <div class="timeline" aria-label="알림 시점">
+        <div class="d"><b>D-30</b><span>검토 시작</span></div>
+        <div class="d"><b>D-7</b><span>유지·해지 결정</span></div>
+        <div class="d last"><b>D-1</b><span>마지막 통보 기회</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">이런 분께 맞습니다</h2>
+      <div class="grid">
+        <div class="card"><h3>소기업 대표</h3><p>계약서는 직접 쓰는데 갱신일까지 챙길 여유가 없는 분</p></div>
+        <div class="card"><h3>총무·관리 담당</h3><p>회사 전체 계약과 구독을 엑셀로 겨우 관리하고 있는 분</p></div>
+        <div class="card"><h3>1인 사업자</h3><p>업무용 구독 서비스가 하나둘 늘어난 분</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="pricing">
+      <h2 id="pricing">예상 가격</h2>
+      <p class="price">월 5,900원부터 <small>(출시 예정)</small></p>
+      <p class="note">정확한 요금제는 출시 전에 대기자분들께 먼저 안내드립니다. 지금은 결제 정보를 받지 않습니다.</p>
+    </section>
+
+    <section id="waitlist" aria-labelledby="wl">
+      <h2 id="wl">대기자 등록</h2>
+      <div class="cta">
+        <p>출시 소식과 얼리버드 혜택을 가장 먼저 보내드립니다. 등록은 구글 폼에서 1분이면 끝납니다. 폼에서 여쭙는 것은 다음과 같습니다.</p>
+        <ul>
+          <li>이메일</li>
+          <li>회사 규모</li>
+          <li>지금 관리 중인 계약·구독 수</li>
+          <li>가장 아까웠던 자동갱신 사례 (선택)</li>
+        </ul>
+        <a class="btn" href="https://forms.gle/8H6VaE1JAxkw22K5A" target="_blank" rel="noopener">구글 폼에서 등록하기</a>
+        <p class="note">새 탭에서 열립니다. 아래 개인정보 안내를 확인하신 뒤 등록해 주세요.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="privacy" aria-labelledby="pv">
+      <h2 id="pv">개인정보 수집·이용 안내</h2>
+      <dl>
+        <dt>수집 항목</dt>
+        <dd>이메일, 회사 규모, 관리 중인 계약·구독 수, 자유기입 사례(선택)</dd>
+        <dt>이용 목적</dt>
+        <dd>해지알림 출시 안내, 서비스 설계 참고</dd>
+        <dt>보관 기간</dt>
+        <dd>출시 안내 후 6개월까지 보관하며, 삭제를 요청하시면 즉시 파기합니다.</dd>
+        <dt>동의 거부 권리</dt>
+        <dd>수집·이용에 동의하지 않으실 수 있으며, 거부하셔도 불이익은 없습니다. 다만 동의하지 않으시면 출시 안내를 받으실 수 없습니다.</dd>
+        <dt>문의·삭제 요청</dt>
+        <dd><a href="mailto:choiceyou321@gmail.com">choiceyou321@gmail.com</a></dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    해지알림 · 출시 준비 중인 서비스입니다. 문의 <a href="mailto:choiceyou321@gmail.com">choiceyou321@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
